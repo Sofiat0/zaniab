@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday zaniab 🎉</title>
+</head>
+<style>
+
+  #intro {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: #fff;
+      z-index: 9999;
+      animation: fadeOut 4s forwards;
+      animation-delay: 3s;
+    }
+
+    #intro img {
+      width: 300px;
+      border-radius: 50%;
+      box-shadow: 0 0 25px #ff73d9;
+      margin-bottom: 20px;
+    }
+
+    #intro h2 {
+      font-size: 2em;
+      color: #ffddf4;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+
+
+
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+     background: url("pic2.jpg") no-repeat center center/cover;
+      position: relative;
+    }
+
+    /* Overlay so text is visible on image */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.45);
+      z-index: -1;
+    }
+
+    h1 {
+      font-size: 3.2em;
+      margin-top: 25px;
+      color: #ffddf4;
+      text-shadow: 0 0 15px #ff73d9, 0 0 25px #ff4dd2;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff99ff, 0 0 20px #ff4dd2; }
+      to { text-shadow: 0 0 20px #ffb6f2, 0 0 40px #ff4dd2; }
+    }
+
+video {
+  width: 70%;
+  max-width: 600px;
+  max-height: 350px;   /* reduce this number to make it shorter */
+  object-fit: cover;   /* crop slightly instead of stretching */
+  margin: 20px auto;
+  border-radius: 20px;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 25px rgba(255, 192, 203, 0.7);
+}
+
+    .letter {
+      background: rgba(255, 255, 255, 0.85);
+      color: #333;
+      margin: 40px auto;
+      padding: 30px;
+      max-width: 850px;
+      border-radius: 20px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+      text-align: left;
+      font-size: 1.1em;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      max-height: 500px;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-style: italic;
+      text-align: right;
+      color: #444;
+    }
+
+    /* Floating hearts + sparkles */
+    .heart, .sparkle {
+      position: fixed;
+      bottom: -10px;
+      animation: floatUp 8s infinite ease-in;
+      opacity: 0.8;
+    }
+    .heart { font-size: 24px; color: #ff4d6d; }
+    .sparkle { font-size: 18px; color: #ffe066; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-900px) scale(1.5); opacity: 0; }
+    }
+
+
+  </style>
+
+<body>
+
+  <!-- Intro Section -->
+  <div id="intro">
+    <img src="pic1.jpg" alt="Intro Logo">
+    <h2>💖 A Special Surprise for You 💖</h2>
+  </div>
+
+
+
+
+    <h1>🎉 Happy  Birthday  zaniab</h1>
+
+    <!-- Replace with your video file or YouTube embed -->
+    <video controls autoplay loop>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  
+
+    <div class="letter" id="letter"></div>
+    <p class="signature">— From Everyone to you 💙</p>
+  
+    <!-- Floating hearts and sparkles -->
+    <script>
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.innerHTML = "❤️";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+      }
+  
+      function createSparkle() {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.style.left = Math.random() * window.innerWidth + "px";
+        sparkle.innerHTML = "✨";
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 8000);
+      }
+  
+      setInterval(createHeart, 700);
+      setInterval(createSparkle, 1200);
+
+
+
+
+      
+  
+      // Typewriter Effect for Letter
+      const text = `Happy Birthday, my love! 💖
+We just want you to know how incredibly special you are to us. You’re the kind of friend who brings light into every room, joy into every moment, and comfort into every conversation. We appreciate you more than words can ever explain, and we truly cherish every memory, every laugh, and every late night talk we’ve shared.
+Thank you for being you kind, beautiful, supportive, and irreplaceable.
+Here’s to many more years of friendship, love, and happiness together. We love you endlessly! 💕✨
+Enjoy your day to the fullest. 
+  Once again, Happy Birthday 🤍✨ 
+always remind you of how loved, special, and treasured you truly are.`;
+  
+      let i = 0;
+      function typeWriter() {
+        if (i < text.length) {
+          document.getElementById("letter").innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typeWriter, 45); // speed
+        }
+      }
+      window.onload = typeWriter;
+    </script>
+  
+</body>
+</html>
